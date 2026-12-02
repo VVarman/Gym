@@ -197,10 +197,10 @@ var DAYS=['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'];
 
 function X(name,n,reps,o){o=o||{};return {id:nid(),name:name,n:n,reps:reps,unit:o.unit||'кг',jump:!!o.jump}}
 function defaultProgram(){return [
- {id:'lowerA',name:'Lower A',tag:'Ноги + сила + прыжок',wd:1,kind:'lower',ex:[
+ {id:'lowerA',name:'Lower A',tag:'Ноги + сила + прыжок',wd:3,kind:'lower',ex:[
   X('Приседания со штангой на стойке',3,'8–10'),X('Сгибание ног сидя',3,'12–15'),X('Разгибание ног',2,'12–15'),
   X('Подъёмы на носки стоя',3,'15'),X('Box Jumps',3,'5',{unit:'см',jump:true}),X('Countermovement Jumps',3,'5',{unit:'см',jump:true})]},
- {id:'upperA',name:'Upper A',tag:'Грудь + спина + плечи + руки',wd:3,kind:'upper',ex:[
+ {id:'upperA',name:'Upper A',tag:'Грудь + спина + плечи + руки',wd:1,kind:'upper',ex:[
   X('Жим от груди в тренажёре',3,'8–12'),X('Тяга с опорой грудью',3,'8–12'),X('Тяга верхнего блока',3,'10–12'),
   X('Махи гантелями в стороны',3,'12–15'),X('Разгибание рук на блоке',3,'10–15'),X('Сгибание рук на бицепс',3,'10–12')]},
  {id:'upperB',name:'Upper B',tag:'Плечи + грудь + спина + руки',wd:5,kind:'upper',ex:[
@@ -210,13 +210,14 @@ function defaultProgram(){return [
   X('Подъёмы на носки сидя',3,'15'),X('Pogo Jumps',3,'10',{jump:true}),X('Approach Jumps',3,'4',{unit:'см',jump:true}),
   X('Broad Jumps',3,'4',{unit:'см',jump:true}),X('Отведение бёдер в тренажёре',3,'12–15')]}
 ]}
-function defaults(){return {v:1,program:defaultProgram(),logs:[],active:null,rest:null,
+function defaults(){return {v:2,program:defaultProgram(),logs:[],active:null,rest:null,
   set:{rest:90,restJump:120,sound:true,jt:{sets:3,work:20,rest:90,prep:5}}}}
 
 var S;
 function load(){try{var s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){} return mem?JSON.parse(mem):null}
 function save(){var s=JSON.stringify(S);mem=s;try{localStorage.setItem(KEY,s)}catch(e){}}
 S=load()||defaults();
+if(S.v!==2){S.program.forEach(function(d){if(d.id==='lowerA')d.wd=3;else if(d.id==='upperA')d.wd=1});S.v=2;save()}
 if(!S.set)S.set=defaults().set; if(!S.set.jt)S.set.jt=defaults().set.jt;
 if(!S.logs)S.logs=[]; if(!S.program||!S.program.length)S.program=defaultProgram();
 
